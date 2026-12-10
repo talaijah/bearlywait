@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#f8f2ef" />
+  <title>We Can Bearly Wait | Baby Shower</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Playfair+Display:ital,wght@0,400;0,500;1,400&family=Parisienne&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --cream: #faf6f2;
+      --paper: #fffdfb;
+      --rose: #ce9399;
+      --rose-soft: #e4bfc0;
+      --rose-pale: #f0e5e3;
+      --cocoa: #76594e;
+      --champagne: #d3b2a1;
+      --ink: #59463f;
+      --muted: #927c72;
+      --line: #eadbd5;
+      --shadow: 0 24px 70px rgba(104, 73, 61, .11);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      background:
+        radial-gradient(ellipse at 8% 12%, rgba(228,191,192,.28), transparent 30%),
+        radial-gradient(ellipse at 92% 80%, rgba(211,178,161,.22), transparent 32%),
+        var(--cream);
+      font-family: 'DM Sans', sans-serif;
+      min-height: 100vh;
+    }
+    .page-shell { width: min(1100px, calc(100% - 36px)); margin: 0 auto; padding: 34px 0 54px; }
+    .top-note { text-align: center; color: var(--muted); font-size: 10px; letter-spacing: .32em; text-transform: uppercase; margin: 5px 0 24px; }
+    .invite-card {
+      position: relative;
+      overflow: hidden;
+      display: grid;
+      grid-template-columns: 1fr .92fr;
+      background: rgba(255,253,251,.88);
+      border: 1px solid rgba(211,178,161,.45);
+      border-radius: 5px;
+      box-shadow: var(--shadow);
+      min-height: 650px;
+    }
+    .invite-copy { padding: clamp(42px, 7vw, 82px) clamp(28px, 6vw, 76px); display: flex; flex-direction: column; justify-content: center; text-align: center; position: relative; z-index: 1; }
+    .eyebrow { color: var(--champagne); text-transform: uppercase; letter-spacing: .38em; font-size: 11px; margin: 0 0 19px; }
+    h1 { font-family: 'Parisienne', cursive; font-size: clamp(66px, 8.3vw, 106px); font-weight: 400; line-height: .9; color: #bd8d78; margin: 0; }
+    .subtitle { font-family: 'Playfair Display', serif; font-size: clamp(16px, 2vw, 21px); font-style: italic; color: var(--cocoa); margin: 24px 0 10px; }
+    .intro { font-family: 'Playfair Display', serif; font-size: 14px; line-height: 1.9; color: var(--muted); max-width: 340px; margin: 0 auto 24px; }
+    .baby-name { font-family: 'Parisienne', cursive; font-size: 36px; color: var(--rose); margin: 0 0 24px; }
+    .details { border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); padding: 19px 0; margin: 0 auto 22px; width: min(100%, 330px); }
+    .detail-date { font-family: 'Playfair Display', serif; font-size: 15px; letter-spacing: .13em; text-transform: uppercase; color: var(--cocoa); }
+    .detail-time, .detail-place { font-size: 11px; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); margin-top: 9px; }
+    .rsvp-link { display: inline-flex; align-items: center; justify-content: center; align-self: center; min-width: 170px; padding: 14px 25px; border-radius: 2px; background: var(--rose); color: white; text-decoration: none; text-transform: uppercase; letter-spacing: .19em; font-size: 10px; transition: .2s ease; }
+    .rsvp-link:hover { background: var(--cocoa); transform: translateY(-2px); }
+    .art-panel { position: relative; min-height: 650px; background: linear-gradient(145deg, #f1e4df, #ead4ce 55%, #dfc1b8); display: flex; flex-direction: column; align-items: center; justify-content: center; overflow: hidden; padding: 26px 18px 0; }
+    .art-panel::before, .art-panel::after { content: ''; position: absolute; border: 1px solid rgba(255,255,255,.55); border-radius: 50%; width: 470px; height: 470px; }
+    .art-panel::after { width: 560px; height: 560px; }
+    .art-caption { position: relative; inset: auto; z-index: 2; flex: 0 0 auto; width: 100%; margin-top: 2px; padding: 0 8px 24px; text-align: center; color: rgba(102,75,65,.78); font-family: 'Playfair Display', serif; font-style: italic; font-size: 13px; line-height: 1.5; letter-spacing: .08em; }
+    .bear-art { display: block; width: min(90%, 420px); height: auto; flex: 0 1 auto; position: relative; z-index: 1; filter: drop-shadow(0 18px 16px rgba(100,70,56,.12)); }
+    .sprinkle { position: absolute; color: rgba(255,255,255,.75); font-size: 22px; }
+    .s1 { top: 12%; left: 15%; } .s2 { top: 25%; right: 13%; font-size: 16px; } .s3 { bottom: 22%; left: 12%; font-size: 17px; }
+    .registry-section { width: min(760px, 100%); margin: 42px auto 0; text-align: center; }
+    .registry-card { background: rgba(255,253,251,.82); border: 1px solid var(--line); padding: 34px 24px; box-shadow: 0 12px 40px rgba(104,73,61,.05); }
+    .registry-card p { color: var(--muted); font: italic 14px/1.8 'Playfair Display', serif; margin: 12px auto 20px; max-width: 440px; }
+    .registry-link { display: inline-flex; align-items: center; justify-content: center; padding: 14px 24px; background: var(--champagne); color: white; text-decoration: none; text-transform: uppercase; letter-spacing: .18em; font-size: 10px; transition: .2s ease; }
+    .registry-link:hover { background: var(--cocoa); transform: translateY(-2px); }
+    .form-section { width: min(760px, 100%); margin: 62px auto 0; }
+    .section-heading { text-align: center; margin-bottom: 28px; }
+    .section-heading .eyebrow { margin-bottom: 10px; }
+    h2 { font-family: 'Playfair Display', serif; font-size: clamp(30px, 4vw, 42px); font-weight: 400; margin: 0; color: var(--cocoa); }
+    .section-heading p { color: var(--muted); font-family: 'Playfair Display', serif; font-style: italic; font-size: 14px; margin: 10px 0 0; }
+    .rsvp-card { background: var(--paper); border: 1px solid var(--line); padding: clamp(24px, 5vw, 48px); box-shadow: 0 12px 40px rgba(104,73,61,.06); }
+    form { display: grid; grid-template-columns: 1fr 1fr; gap: 20px 18px; }
+    .field { display: flex; flex-direction: column; gap: 8px; }
+    .field.full { grid-column: 1 / -1; }
+    label { color: var(--cocoa); font-size: 10px; letter-spacing: .16em; text-transform: uppercase; }
+    input, select, textarea { width: 100%; border: 1px solid var(--line); border-radius: 2px; background: #fffdfa; padding: 14px 13px; color: var(--ink); font: 14px 'DM Sans', sans-serif; outline: none; transition: border .2s, box-shadow .2s; }
+    input:focus, select:focus, textarea:focus { border-color: var(--rose); box-shadow: 0 0 0 3px rgba(206,147,153,.13); }
+    textarea { resize: vertical; min-height: 94px; }
+    .submit-btn { grid-column: 1 / -1; border: 0; background: var(--cocoa); color: white; padding: 16px; font: 500 10px 'DM Sans', sans-serif; letter-spacing: .22em; text-transform: uppercase; cursor: pointer; transition: .2s; }
+    .submit-btn:hover { background: var(--rose); }
+    .submit-btn:disabled { opacity: .65; cursor: wait; }
+    .form-footnote { grid-column: 1 / -1; text-align: center; color: #a18d83; font-family: 'Playfair Display', serif; font-style: italic; font-size: 12px; margin: -5px 0 0; }
+    .success { display: none; text-align: center; padding: 22px 10px 8px; }
+    .success.show { display: block; }
+    .success .heart { color: var(--rose); font-size: 28px; }
+    .success h3 { font: 400 30px 'Playfair Display', serif; margin: 8px 0; }
+    .success p { color: var(--muted); font: italic 14px 'Playfair Display', serif; }
+    footer { text-align: center; color: #a18d83; font: italic 12px 'Playfair Display', serif; padding-top: 28px; }
+    @media (max-width: 760px) {
+      .page-shell { width: min(100% - 22px, 560px); padding-top: 20px; }
+      .invite-card { grid-template-columns: 1fr; }
+      .invite-copy { padding: 52px 25px 42px; order: 1; }
+      .art-panel { min-height: 440px; order: 0; padding: 18px 14px 0; }
+      .bear-art { width: min(84%, 320px); }
+      .art-caption { margin-top: 0; padding: 0 8px 20px; font-size: 12px; }
+      form { grid-template-columns: 1fr; }
+      .field.full, .submit-btn, .form-footnote { grid-column: auto; }
+      .form-section { margin-top: 46px; }
+    }
+  </style>
+</head>
+<body>
+  <main class="page-shell">
+    <section class="invite-card" aria-label="Baby shower invitation">
+      <div class="invite-copy">
+        <p class="eyebrow">For our sweetest adventure yet...</p>
+        <h1>We Can<br>Bearly Wait</h1>
+        <p class="subtitle">A Little Girl Is on Her Way!</p>
+        <p class="intro">Please join us in celebrating the upcoming arrival of our little one. We would love to share this special day with you!</p>
+        <p class="baby-name">Teleshia &amp; Godwin</p>
+        <div class="details">
+          <div class="detail-date">Saturday, January 16, 2027</div>
+          <div class="detail-place">6 Vena Way</div>
+          <div class="detail-place">Party Room · P1 Level</div>
+        </div>
+        <a class="rsvp-link" href="#rsvp">Kindly RSVP</a>
+      </div>
+      <div class="art-panel" aria-label="Illustration of a teddy bear floating with balloons">
+        <span class="sprinkle s1">✧</span><span class="sprinkle s2">✦</span><span class="sprinkle s3">✧</span>
+        <svg class="bear-art" viewBox="0 0 520 600" role="img" aria-label="Cute teddy bear holding balloon strings">
+          <defs>
+            <linearGradient id="balloonRose" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff8f3"/><stop offset="1" stop-color="#d7a9a2"/></linearGradient>
+            <linearGradient id="balloonCream" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fffdf8"/><stop offset="1" stop-color="#d8c0ad"/></linearGradient>
+            <linearGradient id="fur" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#d9b99c"/><stop offset="1" stop-color="#a98269"/></linearGradient>
+          </defs>
+          <!-- balloons -->
+          <g stroke="#b99a87" stroke-width="1.5" fill="none" opacity=".9">
+            <path d="M170 215 Q205 300 230 405"/><path d="M225 185 Q220 300 245 405"/><path d="M280 205 Q260 300 260 405"/><path d="M335 190 Q295 300 275 405"/><path d="M385 225 Q320 320 290 405"/>
+          </g>
+          <g stroke="#fff8f2" stroke-width="2">
+            <ellipse cx="164" cy="142" rx="54" ry="69" fill="url(#balloonRose)"/><ellipse cx="225" cy="105" rx="57" ry="73" fill="url(#balloonCream)"/><ellipse cx="294" cy="125" rx="57" ry="73" fill="url(#balloonRose)"/><ellipse cx="365" cy="153" rx="53" ry="68" fill="url(#balloonCream)"/><ellipse cx="245" cy="210" rx="57" ry="71" fill="url(#balloonCream)"/>
+          </g>
+          <g fill="#fff" opacity=".45"><ellipse cx="145" cy="112" rx="13" ry="23"/><ellipse cx="207" cy="76" rx="14" ry="25"/><ellipse cx="276" cy="97" rx="14" ry="25"/><ellipse cx="347" cy="127" rx="13" ry="22"/></g>
+          <!-- teddy ears and body -->
+          <ellipse cx="220" cy="448" rx="44" ry="48" fill="url(#fur)"/><ellipse cx="310" cy="448" rx="44" ry="48" fill="url(#fur)"/>
+          <ellipse cx="265" cy="490" rx="94" ry="91" fill="url(#fur)" stroke="#9c755f" stroke-width="2"/>
+          <ellipse cx="265" cy="505" rx="55" ry="61" fill="#f0dfcf" opacity=".95"/>
+          <circle cx="194" cy="365" r="42" fill="url(#fur)" stroke="#9c755f" stroke-width="2"/><circle cx="336" cy="365" r="42" fill="url(#fur)" stroke="#9c755f" stroke-width="2"/>
+          <circle cx="194" cy="365" r="22" fill="#c89e83"/><circle cx="336" cy="365" r="22" fill="#c89e83"/>
+          <circle cx="265" cy="385" r="91" fill="url(#fur)" stroke="#9c755f" stroke-width="2"/>
+          <ellipse cx="265" cy="416" rx="47" ry="35" fill="#f1dfcf"/>
+          <ellipse cx="265" cy="402" rx="15" ry="11" fill="#6e5145"/><path d="M265 412 Q255 425 246 417 M265 412 Q275 425 284 417" stroke="#6e5145" stroke-width="3" fill="none" stroke-linecap="round"/>
+          <circle cx="231" cy="383" r="6" fill="#4f3a33"/><circle cx="299" cy="383" r="6" fill="#4f3a33"/>
+          <ellipse cx="218" cy="406" rx="13" ry="7" fill="#d58f8e" opacity=".55"/><ellipse cx="312" cy="406" rx="13" ry="7" fill="#d58f8e" opacity=".55"/>
+          <!-- arms and paws -->
+          <ellipse cx="184" cy="478" rx="32" ry="57" transform="rotate(28 184 478)" fill="url(#fur)" stroke="#9c755f" stroke-width="2"/><ellipse cx="346" cy="478" rx="32" ry="57" transform="rotate(-28 346 478)" fill="url(#fur)" stroke="#9c755f" stroke-width="2"/>
+          <ellipse cx="220" cy="559" rx="44" ry="28" transform="rotate(-12 220 559)" fill="#c49b7f" stroke="#9c755f" stroke-width="2"/><ellipse cx="310" cy="559" rx="44" ry="28" transform="rotate(12 310 559)" fill="#c49b7f" stroke="#9c755f" stroke-width="2"/>
+          <path d="M220 552 q-8 7 -7 15 M310 552 q8 7 7 15" stroke="#8f6b58" stroke-width="2" fill="none"/>
+          <path d="M239 458 Q265 474 291 458" stroke="#b78b72" stroke-width="3" fill="none" opacity=".7"/>
+          <path d="M248 466 Q265 478 282 466" stroke="#fff1e6" stroke-width="5" fill="none" stroke-linecap="round"/>
+        </svg>
+        <div class="art-caption">A little bundle of love</div>
+      </div>
+    </section>
+
+    <section class="registry-section" id="registry" aria-label="Gift registry">
+      <div class="registry-card">
+        <p class="eyebrow">A little something for our little one</p>
+        <h2>Gift Registry</h2>
+        <p>Your love and presence mean the most to us. For those who have asked, we've put together a gift registry below.</p>
+        <a class="registry-link" href="YOUR_REGISTRY_LINK_HERE" target="_blank" rel="noopener">View Our Registry</a>
+      </div>
+    </section>
+
+    <section class="form-section" id="rsvp">
+      <div class="section-heading">
+        <p class="eyebrow">We saved you a little sweetness</p>
+        <h2>Kindly RSVP</h2>
+        <p>Please let us know if you'll be joining the celebration.</p>
+      </div>
+      <div class="rsvp-card">
+        <form id="rsvpForm" action="https://formspree.io/f/meakerdw" method="POST">
+          <input type="hidden" name="_subject" value="New Bearly Wait Baby Shower RSVP">
+          <input type="hidden" name="event" value="Teleshia & Godwin's Baby Shower — January 16, 2027">
+          <div class="field">
+            <label for="guestName">Your name</label>
+            <input id="guestName" name="guestName" type="text" placeholder="Full name" autocomplete="name" required>
+          </div>
+          <div class="field">
+            <label for="guestEmail">Email address</label>
+            <input id="guestEmail" name="guestEmail" type="email" placeholder="you@example.com" autocomplete="email" required>
+          </div>
+          <div class="field">
+            <label for="attendance">Will you be attending?</label>
+            <select id="attendance" name="attendance" required>
+              <option value="" disabled selected>Please select</option>
+              <option value="Joyfully accepts">Joyfully accepts</option>
+              <option value="Regretfully declines">Regretfully declines</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="guestCount">Number of guests (including you)</label>
+            <select id="guestCount" name="guestCount">
+              <option value="1">1 guest</option><option value="2">2 guests</option><option value="3">3 guests</option><option value="4">4 guests</option><option value="5">5 guests</option>
+            </select>
+          </div>
+          <div class="field full">
+            <label for="notes">Dietary needs or a little note (optional)</label>
+            <textarea id="notes" name="notes" placeholder="Let us know anything we should keep in mind..."></textarea>
+          </div>
+          <button class="submit-btn" type="submit">Send my RSVP</button>
+          <p class="form-footnote">We can’t wait to celebrate with you!</p>
+        </form>
+        <p id="formError" role="alert" style="display:none; color:#9b4545; text-align:center; font-size:13px; margin:16px 0 0;"></p>
+        <div class="success" id="successMessage" role="status" aria-live="polite">
+          <div class="heart">♡</div>
+          <h3>Thank you, sweet friend!</h3>
+          <p>Your RSVP has been received. We’re so happy you took the time to respond, and we can’t wait to celebrate with you!</p>
+        </div>
+      </div>
+    </section>
+    <footer>Hosted with love by Teleshia &amp; Godwin · Hugs &amp; a little teddy bear magic ♡</footer>
+  </main>
+  <script>
+    // Static HTML + vanilla JavaScript: submit RSVP details to Formspree.
+    const form = document.getElementById('rsvpForm');
+    const success = document.getElementById('successMessage');
+    const errorMessage = document.getElementById('formError');
+    const submitButton = form.querySelector('button[type="submit"]');
+
+    form.addEventListener('submit', async (event) => {
+      event.preventDefault();
+      if (!form.reportValidity()) return;
+
+      errorMessage.style.display = 'none';
+      errorMessage.textContent = '';
+      submitButton.disabled = true;
+      submitButton.textContent = 'Sending your RSVP…';
+
+      try {
+        const response = await fetch(form.action, {
+          method: 'POST',
+          body: new FormData(form),
+          headers: { 'Accept': 'application/json' }
+        });
+
+        if (response.ok) {
+          form.style.display = 'none';
+          success.classList.add('show');
+        } else {
+          let message = 'We couldn’t submit your RSVP just now. Please try again in a moment.';
+          try {
+            const result = await response.json();
+            if (result.errors && result.errors.length) {
+              message = result.errors.map(item => item.message).join(' ');
+            }
+          } catch (_) {}
+          throw new Error(message);
+        }
+      } catch (error) {
+        errorMessage.textContent = error.message || 'Something went wrong. Please check your connection and try again.';
+        errorMessage.style.display = 'block';
+        submitButton.disabled = false;
+        submitButton.textContent = 'Send my RSVP';
+      }
+    });
+  </script>
+</body>
+</html>
